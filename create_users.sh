@@ -8,8 +8,7 @@ usernames=("atanaka" "alee" "rpatel")
 # create the users by looping through the array
 for username in "${usernames[@]}"
 do
-    sudo userdel
-  "$username"
+    sudo useradd "$username"
 done
 
 echo "Successfully created users"
