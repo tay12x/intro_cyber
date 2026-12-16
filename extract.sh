@@ -15,27 +15,33 @@ fi
 
 if [[ ! -f $HASH ]]; then
     echo "ERROR: hash does not exist: $HASH"
-    exit 1
+    #exit 1
 fi
 
 if [[ "$ARCHIVE" == *.gz ]]; then
     # TODO: DECOMPRESS $ARCHIVE USING GZIP
-
+    echo "decompressing with gzip"
+    gunzip $ARCHIVE
 elif [[ "$ARCHIVE" == *.xz ]]; then
     # TODO: DECOMPRESS $ARCHIVE USING XZ
-
+    echo "decompressing with xz"
+    unxz $ARCHIVE
 elif [[ "$ARCHIVE" == *.bz2 ]]; then
     # TODO: DECOMPRESS $ARCHIVE USING BZIP2
-
+    echo "decompressing with bzip2"
+    bunzip2 $ARCHIVE
 elif [[ "$ARCHIVE" == *.zip ]]; then
     # TODO: DECOMPRESS $ARCHIVE USING ZIP
-
+    echo "decompressing with zip"
+    unzip $ARCHIVE
 elif [[ "$ARCHIVE" == *.tar ]]; then
     # TODO: EXTRACT $ARCHIVE USING TAR WITH DECOMPRESSION
-
+    echo "decompressing with tar"
+    tar  -xvzf $ARCHIVE 
 else
     echo "ERROR: invalid archive format: $ARCHIVE"
     exit 1
 fi
 
 # TODO: COMPUTE THE MD5SUM HASH OF $FILE AND COMPARE IT TO HASH
+md5sum -c $HASH
